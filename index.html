@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="night.svg"><title>Mesa Acesa · Sala de estudos para concursos</title>
+<meta name="description" content="Estude para concursos com uma dupla em silêncio. Sala gratuita por convite, câmera opcional e cronômetro de foco. Sem microfone e sem cadastro.">
+<link rel="stylesheet" href="style.css">
+<script defer src="peerjs.min.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><strong><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><path d="M3 13q9 0 15 6 6-6 15-6v15q-9 0-15 5-6-5-15-5z" fill="#ffc87a"/><path stroke="#141525" stroke-width="2" d="M18 18v16"/><path d="M18 4v7M7 5l4 6M29 5l-4 6" stroke="#ffc87a" stroke-width="3" stroke-linecap="round"/></svg>Mesa Acesa</strong>
+<button id="info">Como funciona?</button></header>
+<main>
+<section class="hero">
+<div class="modes"><button id="focus" aria-pressed="true">Foco</button><button id="rest" aria-pressed="false">Pausa</button></div>
+<div id="clock" role="timer">25:00</div>
+<div class="controls"><button class="primary" id="start">Iniciar foco</button><button class="square" id="reset" aria-label="Reiniciar tempo" title="Reiniciar tempo">↺</button></div>
+<p id="total">Hoje · 0 min de foco</p></section>
+<div class="row"><h1>Sala de estudos</h1><span class="muted">Microfone sempre desligado</span></div>
+<div class="grid">
+<article><video id="local" autoplay playsinline muted hidden></video><b>Você</b>
+<div class="avatar" id="selfIcon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg></div>
+<button id="cam">Ligar câmera</button></article>
+<article class="remote"><video id="remote" muted autoplay playsinline hidden></video>
+<b id="other">Sua dupla</b>
+<div id="inviteIcon" class="avatar"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20v-1q0-5 7-5t7 5v1M19 8v6m-3-3h6"/></svg></div>
+<div class="controls"><button id="join">Convidar alguém</button><button id="exit" hidden>Sair</button></div>
+</article></div>
+<p id="status" role="status">Compartilhe o convite só com uma pessoa de confiança. Sala para maiores de 18 anos.</p>
+<footer><span>Estudo em dupla para concursos</span><button id="privacy">Privacidade e segurança</button></footer>
+</main>
+<dialog id="modal"><form method="dialog"><h2 id="title"></h2><p id="body"></p><input readonly hidden id="url" aria-label="Link de convite"><div class="controls"><button value="ok" class="primary" id="ok">Entendi</button><button value="cancel" id="cancel">Cancelar</button></div></form></dialog>
+</body></html>
+
