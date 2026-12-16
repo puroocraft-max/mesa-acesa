@@ -1,0 +1,25 @@
+name: Verificar sala
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 20 * * *'
+permissions: {}
+jobs:
+  disponibilidade:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Conferir página, arquivos e serviço de conexão
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://puroocraft-max.github.io/mesa-acesa/
+          for f in index.html app.js peerjs.min.js font.woff2 night.svg style.css; do
+            curl -fsSL --retry 2 --max-time 12 "$base$f" -o "$f"
+            test -s "$f"
+          done
+          grep -q 'id="join"' index.html
+          grep -q 'audio:false' app.js
+          node --check app.js
+          curl -fsS --retry 2 --max-time 12 https://0.peerjs.com/peerjs/id | grep -Eq '[[:alnum:]]{6,}'
